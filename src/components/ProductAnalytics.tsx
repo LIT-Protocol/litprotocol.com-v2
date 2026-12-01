@@ -7,7 +7,6 @@ import { createAnalytics } from '../lib/analytics';
 const analytics = createAnalytics('marketing');
 const destinations: Record<string, string> = {
   'dashboard.chipotle.litprotocol.com': 'dashboard',
-  'keychain.litprotocol.com': 'keychain',
   'developer.litprotocol.com': 'docs',
 };
 
