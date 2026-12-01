@@ -7,6 +7,11 @@ const nextConfig = {
   experimental: {
     mdxRs: false,
   },
+  async redirects() {
+    return [
+      { source: '/keychain', destination: 'https://keychain.litprotocol.com/', permanent: false },
+    ];
+  },
   // The homepage is served as HTML or markdown depending on the Accept header
   // (see src/middleware.ts), so caches must key on Accept.
   async headers() {

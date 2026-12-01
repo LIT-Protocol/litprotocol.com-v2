@@ -33,12 +33,6 @@ Build a programmable wallet for your crypto system: hot wallets, vaults, and age
 
 Bring your own or a vendor’s Docker container to a confidential virtual machine. The pinned image and outbound connection policy form a measured release approved on-chain. Application egress passes through a proxy enforcing an approved hostname allowlist; application code controls what is sent. An allowed external model provider receives the inputs sent to it and remains outside the confidential runtime. Work with Lit to assess hardware, model artifacts, credentials, outputs, and verification. Hardware support and performance depend on the agreed workload.
 
-## Apps built on Lit
-
-- [Agent Keychain](https://litprotocol.com/keychain): an open-source app built on Lit for credential access across devices and agent sessions, with no credential server to host.
-
-[Open Keychain](https://keychain.litprotocol.com). Store credentials once and configure approved agents on your devices. Later sessions reuse their agent identity and configuration while permission remains valid. Users do not host the credential service; the MCP connector runs locally. Keychain does not sync agent memory or identity files. Credentials are encrypted in the browser. Owners approve agent identities and expiry; Lit Actions check signed permissions. Connected-service actions use credentials inside Lit and return results; stored-secret operations deliver credentials to the agent host. Keychain permission records are not ChainSecured wallet permissions: the storage operator supplies the current record and can replay older valid approvals until expiry. Review the [security model](https://keychain.litprotocol.com/SECURITY.md) and [agent setup guide](https://keychain.litprotocol.com/SKILL.md).
-
 ## Verification and governance
 
 Protocol updates follow an on-chain approval process. Source code, approved release records, and hardware attestation let users inspect the software and its authorization. Wallet permissions and runtime approvals are separate. Deployment alone does not authorize new code to receive runtime keys; the key-management system checks attestation against contract rules. Review both permission checks and upgrade rules for a deployment. Attestation establishes software identity, not application correctness or freedom from leakage through permitted outputs.
@@ -71,7 +65,6 @@ These comparisons examine operator authority: who can change permissions, approv
 Step-by-step answers to common questions about building with Lit, on the Lit blog.
 
 - [How to write wallet signing policies as code](https://spark.litprotocol.com/signing-policies-as-code/): answers "How do I write wallet signing policies as code instead of a config dashboard?"
-- [How to give Claude Code and MCP servers secrets without handing them the keys](https://spark.litprotocol.com/secrets-for-mcp-servers-and-agents/): answers "How do I safely give an MCP server or Claude Code access to secrets and keys?"
 - [How to sign transactions from your backend without exposing the private key](https://spark.litprotocol.com/backend-signing-without-exposing-keys/): answers "How do I sign blockchain transactions from my backend server without exposing the private key?"
 - [How to add wallets to your app with an API](https://spark.litprotocol.com/wallet-api-for-developers/): answers "How do I add crypto wallets to my app with an API?"
 - [How to verify the code that signs your transactions](https://spark.litprotocol.com/verify-your-hosted-signer/): answers "How do I verify that my hosted signer is running the code I deployed?"
@@ -81,7 +74,6 @@ Step-by-step answers to common questions about building with Lit, on the Lit blo
 - [How to give your AI agent a crypto wallet](https://spark.litprotocol.com/give-your-ai-agent-a-crypto-wallet/): answers "How do I give my AI agent a crypto wallet?"
 - [How to make a wallet that works on Ethereum and Solana](https://spark.litprotocol.com/wallet-for-ethereum-and-solana/): answers "How do I make a wallet that works on Ethereum and Solana?"
 - [How to prove to auditors that no employee can access your customers' keys](https://spark.litprotocol.com/prove-no-employee-can-access-customer-keys/): answers "How do I prove to auditors that no employee can access our customers' encryption keys?"
-- [How to give an AI agent production credentials without the agent seeing them](https://spark.litprotocol.com/ai-agent-production-credentials/): answers "How do I give an AI agent access to production credentials without employees or the vendor seeing them?"
 - [How fintechs make sure no single employee can move funds](https://spark.litprotocol.com/no-single-employee-can-move-funds/): answers "How do fintechs manage signing keys so that no single employee or vendor can move funds?"
 - [How to use AI on sensitive company data without the vendor seeing it](https://spark.litprotocol.com/ai-on-sensitive-data-without-vendor-access/): answers "How can I use an AI model on sensitive company data without the AI vendor being able to see it?"
 - [How to run an AI agent on customer data so the hosting provider can't read it](https://spark.litprotocol.com/ai-agent-on-customer-data/): answers "How do I run an AI agent on customer data so that even the hosting provider can't read it?"

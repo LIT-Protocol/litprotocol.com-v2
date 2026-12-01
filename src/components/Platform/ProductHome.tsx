@@ -3,8 +3,6 @@ import CustomerProof from '../TrustStrip/CustomerProof';
 import { GITHUB_LINK } from '@/utils/constants';
 import HomeMotion from './HomeMotion';
 import ProductVisual from './ProductVisual';
-import KeychainVisual from './KeychainVisual';
-import k from './keychain.module.css';
 import {
   IconBrandGithub,
   IconCpu,
@@ -139,21 +137,6 @@ export default function ProductHome() {
               Run Lit Protocol on-premises
             </TextLink>
           </div>
-        </div>
-      </section>
-      <section id="keychain" className={k.appSection} aria-label="Agent Keychain">
-        <div className={`${s.container} ${k.homeEntry}`}>
-          <div>
-            <Eyebrow>Agent Keychain</Eyebrow>
-            <h2>Use your credentials across devices and agent sessions.</h2>
-            <p>
-              Agent Keychain is an open-source app built on Lit. Store API keys
-              once and connect approved agents through MCP. Get confidential,
-              cryptographically verifiable execution without deploying or maintaining a secrets server.
-            </p>
-            <TextLink href="/keychain">Explore Agent Keychain</TextLink>
-          </div>
-          <KeychainVisual />
         </div>
       </section>
       <Closing />
