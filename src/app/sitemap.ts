@@ -71,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/legal/privacy-policy`,
-      lastModified,
+      lastModified: '2026-12-16',
       changeFrequency: 'yearly',
       priority: 0.3,
     },

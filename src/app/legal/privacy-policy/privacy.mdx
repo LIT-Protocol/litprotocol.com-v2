@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: September 16, 2026
+Last updated: December 16, 2026
 
 **Lit Association** ("Lit," "we," "us") provides the litprotocol.com website and the hosted Lit services described in our [Terms of Service](/legal/terms-of-service), including crypto infrastructure, confidential compute, and Agent Keychain. This Policy explains how we handle personal data in those services. **We do not sell your data.** That includes personal data, customer content, and de-identified datasets.
 
@@ -78,9 +78,14 @@ We may create aggregate or de-identified information to understand and improve t
 
 ## 5. Cookies, browser storage, and website analytics
 
-Services may use cookies or local storage for sessions, security, user preferences, and client configuration. Keychain uses session cookies for authenticated access. Some client identity material and configuration are held on the device; protect that device and review what you export or synchronize.
+Services may use cookies or local storage for sessions, security, user preferences, and client configuration. Hosted applications such as Keychain and Stoke use session cookies for authenticated access (for example, Stoke sets an `HttpOnly` `stoke_session` cookie). Some client identity material and configuration are held on the device; protect that device and review what you export or synchronize.
 
-The litprotocol.com website uses **Plausible Analytics** for aggregate website measurement. Its standard script does not use analytics cookies or persistent cross-site identifiers. It processes request information, including IP address and browser information, to produce statistics about page visits, referrals, device types, and approximate location. See [Plausible’s data policy](https://plausible.io/data-policy) for its handling and retention. This does not describe the separate operational logs of hosting providers or connected applications.
+The litprotocol.com website and hosted Lit applications use **PostHog** (hosted on PostHog US Cloud) for product and website analytics, replacing Plausible Analytics. Rather than loading PostHog’s remote browser script, our frontends and servers send explicit, allowlisted events to PostHog’s capture API—without DOM autocapture, input capture, or session replay. Events may include page or route views, product interaction milestones, referring domain, and campaign (`utm_*`) parameters. See [PostHog’s privacy policy](https://posthog.com/privacy) for its handling and retention.
+
+- **Marketing site, docs, dashboard, and Cosigner (`litprotocol.com`, `developer.litprotocol.com`, `dashboard.chipotle.litprotocol.com`, and `cosigner.litprotocol.com`):** These properties set a first-party cookie (`lit_analytics_v1`, scoped to `litprotocol.com`, `SameSite=Lax`, `Secure`, up to one year) storing a random anonymous visitor ID, a 30-minute rolling session ID, and—after you sign in to a hosted application—your authenticated account identifier (such as a `wallet:0x…` address or dashboard user ID, and, for dashboard password accounts, your email address) to connect journeys across those subdomains. Browser requests are sent directly to PostHog US Cloud, so PostHog receives standard request metadata including your IP address and user agent.
+- **Stoke (`stoke.litprotocol.com`):** Stoke does not set or read an analytics cookie; anonymous visitor and session IDs are kept strictly in tab memory and reset on sign-out or wallet switch. Browser events are sent through Stoke’s own first-party proxy endpoint (`/api/ev`) rather than directly to PostHog, and Stoke does not forward your raw client IP address, cookies, authorization headers, referrer header, or user agent to PostHog. PostHog’s IP geolocation is disabled on Stoke events; Stoke may attach a cached two-letter country code derived from its separate regional-availability lookup (which sends request IP addresses to a third-party geolocation provider, `ipwho.is`, and caches results in memory). After you sign in with a wallet, Stoke associates your in-memory session and authenticated browser, server-side, and MCP tool-call events with your `wallet:0x…` identifier.
+
+This does not describe the separate operational logs of hosting providers or connected third-party services (such as connected trading venues, RPC providers, or Telegram).
 
 The litprotocol.com website does not use cross-context behavioral advertising. A linked service or external form may use different technologies; its privacy information applies when you visit it. Where consent is legally required for optional technologies, it must be obtained before those technologies are used.
 
@@ -147,4 +152,4 @@ We update this Policy when practices or legal requirements change and identify t
 
 For privacy questions, security concerns, requests, or information about the applicable customer processing arrangement, contact **Lit Association** at [support@litprotocol.com](mailto:support@litprotocol.com).
 
-[Previous Privacy Policy: June 5, 2023](/legal/privacy-policy/2023-06-05)
+Previous Privacy Policies: [September 16, 2026](/legal/privacy-policy/2026-09-16) · [June 5, 2023](/legal/privacy-policy/2023-06-05)
