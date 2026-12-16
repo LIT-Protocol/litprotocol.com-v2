@@ -4,7 +4,7 @@ import Privacy from './privacy.mdx';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | Lit Protocol',
-  description: 'How Lit Association handles personal data across its website, hosted services, and Agent Keychain.',
+  description: 'How Lit Association handles personal data across its website and hosted services.',
   alternates: { canonical: '/legal/privacy-policy' },
 };
 

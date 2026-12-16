@@ -1,8 +1,8 @@
 # Privacy Policy
 
-Last updated: September 16, 2026
+Last updated: December 16, 2026
 
-**Lit Association** ("Lit," "we," "us") provides the litprotocol.com website and the hosted Lit services described in our [Terms of Service](/legal/terms-of-service), including crypto infrastructure, confidential compute, and Agent Keychain. This Policy explains how we handle personal data in those services. **We do not sell your data.** That includes personal data, customer content, and de-identified datasets.
+**Lit Association** ("Lit," "we," "us") provides the litprotocol.com website and the hosted Lit services described in our [Terms of Service](/legal/terms-of-service), including crypto infrastructure and confidential compute. This Policy explains how we handle personal data in those services. **We do not sell your data.** That includes personal data, customer content, and de-identified datasets.
 
 Personal data is information that identifies, relates to, or can reasonably be linked to a person. Encryption, a wallet address, or an agent identifier does not automatically make information anonymous. This Policy does not govern independent operators, third-party applications, model providers, or services merely because they use Lit software or connect to Lit.
 
@@ -22,12 +22,6 @@ The categories depend on which service you use. We obtain information from you, 
 
 This may include your name, email address, organization, correspondence, account identifiers, public wallet addresses, public keys, passkey credential identifiers, and identity-provider authentication claims. If you sign in with a provider such as Google, we receive the information needed for that sign-in and the permissions you authorize. Provider and browser or device recovery services have their own privacy practices. Do not send private identity keys to support.
 
-### Credentials, permissions, and service metadata
-
-For Keychain and related services, we handle encrypted credential records and metadata needed to locate and authorize their use. Metadata can include credential names, agent public keys, owner identifiers, permission records, expiration, versions, and timestamps. Encryption of a secret’s value does not mean that all associated metadata is encrypted or hidden from the service.
-
-Keychain encrypts credential values in the browser before storage. Authorized operations use confidential hardware to check access and either use a credential for a supported operation or encrypt it for delivery to an approved client. A local client can then decrypt it. The actual exposure depends on the operation, the client, the provider, and your configuration; it is not a promise that a credential can never leave confidential hardware.
-
 ### Application and AI content
 
 We process code, deployment configuration, prompts, inputs, datasets, model artifacts, results, and other content you submit or authorize the Services to process, to the extent required for the service you select. Confidential workloads can process plaintext inside the protected runtime. Application behavior determines what is returned, retained, logged, or sent to permitted destinations.
@@ -40,7 +34,7 @@ Wallet addresses, transaction identifiers, public contract state, permission cha
 
 ### Billing information
 
-We handle plan selections, billing contact details, subscription status, payment-provider customer identifiers, invoices, and payment status. Payment details entered in hosted Stripe checkout or its billing portal go to Stripe. Lit receives the billing information needed to administer the purchase rather than a copy of the full payment-card number from that hosted checkout. A credential you deliberately store for a connected payment service is separate from paying for a Lit subscription.
+We handle plan selections, billing contact details, subscription status, payment-provider customer identifiers, invoices, and payment status. Payment details entered in hosted Stripe checkout or its billing portal go to Stripe. Lit receives the billing information needed to administer the purchase rather than a copy of the full payment-card number from that hosted checkout.
 
 ### Technical and usage information
 
@@ -78,9 +72,14 @@ We may create aggregate or de-identified information to understand and improve t
 
 ## 5. Cookies, browser storage, and website analytics
 
-Services may use cookies or local storage for sessions, security, user preferences, and client configuration. Keychain uses session cookies for authenticated access. Some client identity material and configuration are held on the device; protect that device and review what you export or synchronize.
+Services may use cookies or local storage for sessions, security, user preferences, and client configuration. Hosted applications use session cookies for authenticated access (for example, Stoke sets an HttpOnly "stoke\_session" cookie). Some client identity material and configuration are held on the device; protect that device and review what you export or synchronize.
 
-The litprotocol.com website uses **Plausible Analytics** for aggregate website measurement. Its standard script does not use analytics cookies or persistent cross-site identifiers. It processes request information, including IP address and browser information, to produce statistics about page visits, referrals, device types, and approximate location. See [Plausible’s data policy](https://plausible.io/data-policy) for its handling and retention. This does not describe the separate operational logs of hosting providers or connected applications.
+The litprotocol.com website and hosted Lit applications use **PostHog** (hosted on PostHog US Cloud) for product and website analytics, replacing Plausible Analytics. Rather than loading PostHog’s remote browser script, our frontends and servers send explicit, allowlisted events to PostHog’s capture API—without DOM autocapture, input capture, or session replay. Events may include page or route views, product interaction milestones, referring domain, and campaign (UTM) parameters. See [PostHog’s privacy policy](https://posthog.com/privacy) for its handling and retention.
+
+- **Marketing site, docs, dashboard, and Cosigner (litprotocol.com, developer.litprotocol.com, dashboard.chipotle.litprotocol.com, and cosigner.litprotocol.com):** These properties set a first-party cookie ("lit\_analytics\_v1", scoped to litprotocol.com, SameSite=Lax, Secure, up to one year) storing a random anonymous visitor ID, a 30-minute rolling session ID, and—after you sign in to a hosted application—your authenticated account identifier (such as a "wallet:0x…" address or dashboard user ID, and, for dashboard password accounts, your email address) to connect journeys across those subdomains. Browser requests are sent directly to PostHog US Cloud, so PostHog receives standard request metadata (including your IP address and user agent) in transit. We enable PostHog’s “Discard client IP data” setting on the project so raw client IP addresses are not stored on newly captured events (PostHog may still process IP addresses transiently at ingestion time, and does not retroactively delete historical stored IP addresses).
+- **Stoke (stoke.litprotocol.com):** Stoke does not set or read an analytics cookie; anonymous visitor and session IDs are kept strictly in tab memory and reset on sign-out or wallet switch. Browser events are sent through Stoke’s own first-party proxy endpoint (/api/ev) rather than directly to PostHog, and Stoke does not forward your raw client IP address, cookies, authorization headers, referrer header, or user agent to PostHog. PostHog’s IP geolocation is disabled on Stoke events; Stoke may attach a cached two-letter country code derived from its separate regional-availability lookup (which sends request IP addresses to a third-party geolocation provider, ipwho.is, and caches results in memory). After you sign in with a wallet, Stoke associates your in-memory session and authenticated browser, server-side, and MCP tool-call events with your "wallet:0x…" identifier.
+
+This does not describe the separate operational logs of hosting providers or connected third-party services (such as connected trading venues, RPC providers, or Telegram).
 
 The litprotocol.com website does not use cross-context behavioral advertising. A linked service or external form may use different technologies; its privacy information applies when you visit it. Where consent is legally required for optional technologies, it must be obtained before those technologies are used.
 
@@ -93,14 +92,14 @@ We use safeguards appropriate to the data and service, including encryption and 
 We retain information for the time needed for the relevant purpose and legal obligations:
 
 - **Account and permission records:** while needed to provide access, honor authorized operations, manage the relationship, and handle reasonable security or dispute needs.
-- **Stored content and encrypted credentials:** according to product controls, customer instructions, contractual commitments, and applicable law. Subscription cancellation alone does not delete a Keychain account or its stored credentials.
+- **Stored content:** according to product controls, customer instructions, contractual commitments, and applicable law.
 - **Billing and transaction records:** for accounting, tax, fraud-prevention, and other required recordkeeping periods.
 - **Support and operational records:** for the period reasonably needed to resolve issues, maintain security, and handle legal obligations or disputes.
 - **Backups:** until they expire or are removed through the applicable backup process, with restricted use rather than an assurance of immediate removal from every copy.
 
-The duration varies by purpose and service; contact us for the retention information applicable to your account or deployment. Where information is no longer needed, we delete or de-identify it as applicable. Required preservation, security investigations, and legal claims may justify retaining limited records. We do not promise that deleting an account erases blockchain history, third-party copies, or credentials already delivered to an agent. Those limits do not remove our duty to handle lawful deletion requests for data under our control.
+The duration varies by purpose and service; contact us for the retention information applicable to your account or deployment. Where information is no longer needed, we delete or de-identify it as applicable. Required preservation, security investigations, and legal claims may justify retaining limited records. We do not promise that deleting an account erases blockchain history, third-party copies, or data already delivered to an external service or agent. Those limits do not remove our duty to handle lawful deletion requests for data under our control.
 
-Maintain your own recoverable backups where appropriate. Exported encrypted backups, agent identity files, and originals retained with a provider may be outside Lit’s control.
+Maintain your own recoverable backups where appropriate. Exported backups and originals retained with a provider may be outside Lit’s control.
 
 ## 7. International processing
 
@@ -147,4 +146,4 @@ We update this Policy when practices or legal requirements change and identify t
 
 For privacy questions, security concerns, requests, or information about the applicable customer processing arrangement, contact **Lit Association** at [support@litprotocol.com](mailto:support@litprotocol.com).
 
-[Previous Privacy Policy: June 5, 2023](/legal/privacy-policy/2023-06-05)
+Previous Privacy Policies: [September 16, 2026](/legal/privacy-policy/2026-09-16) · [June 5, 2023](/legal/privacy-policy/2023-06-05)
